@@ -52,4 +52,13 @@ footer .stl-registration strong{font-weight:600;letter-spacing:.3px}
 @media(max-width:900px) and (min-width:701px){body:not(.guest-guide)>footer{flex-wrap:wrap}footer .stl-registration{margin-left:auto}}
 @media(max-width:700px){footer .stl-registration{margin-top:28px;margin-left:auto;width:max-content}}
 
-.airport-link{display:flex;justify-content:center;padding:24px 16px 36px;text-align:center}.airport-link a{display:inline-flex;flex-direction:column;align-items:center;gap:8px;max-width:100%;color:var(--navy);font-weight:600;text-decoration:none}.airport-link img{display:block;width:180px;max-width:100%;height:auto}.airport-link a:hover span{text-decoration:underline}.airport-link a:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
+.footer-partners{display:flex;align-items:flex-start;justify-content:center;gap:24px;margin-left:auto}
+footer .footer-partners .stl-registration{margin:0;width:150px;text-align:center}
+footer .footer-partners .stl-registration>a{margin:0 auto}
+.footer-partners img{mix-blend-mode:multiply}
+.airport-link{width:150px;max-width:100%;text-align:center}
+.airport-link a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--navy);font-size:13px;font-weight:600;text-decoration:none}
+.airport-link img{display:block;width:100%;height:auto}
+.airport-link a:hover span{text-decoration:underline}
+.airport-link a:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
+@media(max-width:700px){.footer-partners{flex-direction:column;align-items:center;gap:24px;margin:28px auto 0}}
