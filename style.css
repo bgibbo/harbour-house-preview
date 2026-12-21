@@ -194,3 +194,24 @@ h1, h2, .section-heading > p { text-wrap: balance; }
  .season-categories strong{font-size:23px;margin:0}
  .season-categories small{grid-column:2}
 }
+
+/* Waterfront introduction and compact editorial details */
+.hero-copy{padding:48px 9% 36px}
+.hero-copy h1{font-size:clamp(38px,3.8vw,60px);text-wrap:balance}
+.hero-copy>p:not(.eyebrow){font-size:16px;line-height:1.55;margin:0 0 14px;max-width:49ch}
+.hero-copy .button{margin-top:8px}
+.hero-photo{min-height:520px}
+.amenities-section .amenities{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.village-intro{max-width:76ch;margin:0 0 32px}
+.village-intro h3,.rate-experience h3,.stay-terms h3{font-family:'Libre Caslon Display',Georgia,serif;font-size:30px;font-weight:400}
+.village-intro p,.rate-experience p,.stay-terms p{margin:0 0 12px;color:#506a74}
+.rate-experience,.stay-terms{max-width:82ch;margin-top:30px}
+.stay-terms{border-top:1px solid var(--line);padding-top:24px;margin-bottom:20px}
+.stay-terms a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1100px){.amenities-section .amenities{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .hero-copy{padding:30px 7% 26px}
+ .hero-copy h1{font-size:clamp(36px,9vw,48px)}
+ .hero-photo{min-height:260px}
+ .amenities-section .amenities{grid-template-columns:1fr}
+}
