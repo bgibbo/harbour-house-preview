@@ -106,21 +106,22 @@ h1, h2, .section-heading > p { text-wrap: balance; }
   .local-notes article + article { border-top: 1px solid var(--line); padding-top: 18px; }
 }
 
-/* Original photographs with proportionate, perspective-aware annotations. */
+/* Gallery photographs and their aligned annotations. */
 .annotated-photo{display:block;position:relative;line-height:0}
-.gallery .annotated-photo img{width:100%;height:auto;object-fit:contain}
-.annotated-photo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.annotation-outline,.annotation-leader{fill:none;stroke:#a14437;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-.annotated-photo text{font:600 24px 'DM Sans',Arial,sans-serif;fill:#8e352b;stroke:#fff8ed;stroke-width:4;paint-order:stroke;stroke-linejoin:round}
-#photo-frame.has-annotation{width:min(100%,calc(min(60vh, calc(100dvh - 210px)) * var(--photo-ratio)));margin:auto}
-#photo-frame.has-annotation img{height:auto;max-height:none;object-fit:contain}
-@media(max-width:700px){#photo-frame.has-annotation{width:min(100%,calc(min(55vh, calc(100dvh - 210px)) * var(--photo-ratio)))}}
-#photo-frame.has-annotation{display:block}
-.gallery .annotated-photo text{font-size:clamp(24px, 3vw, 42px)}
-.gallery .annotated-photo{padding:0;height:240px;background:#e7eded}
-.gallery .annotated-photo img{height:100%;object-fit:contain}
+.annotated-photo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.annotation-outline,.annotation-leader{fill:none;stroke:#93483e;stroke-width:1;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.annotated-photo text{font-family:'DM Sans',Arial,sans-serif;font-weight:600;fill:#783d36;stroke:#fffaf2;stroke-width:2;paint-order:stroke;stroke-linejoin:round}
+.gallery .annotated-photo{padding:0;height:240px;overflow:hidden}
+.gallery .annotated-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
 @media(max-width:1000px){.gallery .annotated-photo{height:190px}}
 @media(max-width:700px){.gallery .annotated-photo{height:150px}}
+#photo-frame.has-annotation{display:block;width:min(100%,calc(min(60vh, calc(100dvh - 210px)) * var(--photo-ratio)));margin:auto}
+#photo-frame.has-annotation img{height:auto;max-height:none;object-fit:contain}
+@media(max-width:700px){#photo-frame.has-annotation{width:min(100%,calc(min(55vh, calc(100dvh - 210px)) * var(--photo-ratio)))}}
 #lightbox{position:fixed;padding-top:60px}
 #close-photo{position:absolute;top:10px;right:16px;float:none;z-index:2;margin:0}
-#photo-frame.has-annotation{display:block}
+/* Keep the building elevations in frame on narrow screens. */
+.gallery img{height:auto;aspect-ratio:4/3;object-fit:cover}
+.gallery img.photo-contain{object-fit:contain}
+.gallery .annotated-photo{height:auto;aspect-ratio:4/3}
+.gallery .annotated-photo img{height:100%;aspect-ratio:auto}

@@ -8,12 +8,12 @@ function elevationFrame(p,child){
   const spec=elevationSpecs[p.n]; if(!spec)return child;
   const frame=document.createElement('span');frame.className='annotated-photo';
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
-  svg.setAttribute('viewBox',`0 0 ${spec.w} ${spec.h}`);svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('viewBox',`0 0 ${spec.w} ${spec.h}`);svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('aria-hidden','true');
   if(spec.clip){const defs=document.createElementNS(ns,'defs'),clip=document.createElementNS(ns,'clipPath'),path=document.createElementNS(ns,'path');clip.id='porch-clip-'+(++annotationId);path.setAttribute('d',spec.clip);clip.append(path);defs.append(clip);svg.append(defs);}
   const outline=document.createElementNS(ns,'path');outline.setAttribute('d',spec.outline);outline.setAttribute('class','annotation-outline');
   if(spec.clip)outline.setAttribute('clip-path','url(#porch-clip-'+annotationId+')');svg.append(outline);
   const line=document.createElementNS(ns,'line');['x1','y1','x2','y2'].forEach((a,i)=>line.setAttribute(a,spec.leader[i]));line.setAttribute('class','annotation-leader');svg.append(line);
-  const label=document.createElementNS(ns,'text');label.setAttribute('x',spec.label[0]);label.setAttribute('y',spec.label[1]);label.setAttribute('text-anchor','middle');label.style.fontSize=(spec.w*.042)+'px';label.textContent='No. 3';svg.append(label);
+  const label=document.createElementNS(ns,'text');label.setAttribute('x',spec.label[0]);label.setAttribute('y',spec.label[1]);label.setAttribute('text-anchor','middle');label.style.fontSize=(spec.w*.029)+'px';label.textContent='No. 3';svg.append(label);
   frame.append(child,svg);return frame;
 }
 let annotationId=0;
