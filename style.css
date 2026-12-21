@@ -182,3 +182,15 @@ h1, h2, .section-heading > p { text-wrap: balance; }
  .season-value{font-size:10px}
  .season-axis span{font-size:9px}
 }
+
+/* Three pricing categories, without fixed-price cards. */
+.season-categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.season-categories>div{background:transparent;border-radius:0;padding:0;display:block}
+.season-categories span,.season-categories small{display:block}
+.season-categories strong{display:block}
+@media(max-width:500px){
+ .season-categories{grid-template-columns:1fr;gap:12px}
+ .season-categories>div{display:grid;grid-template-columns:1fr auto;align-items:center;padding:0}
+ .season-categories strong{font-size:23px;margin:0}
+ .season-categories small{grid-column:2}
+}
