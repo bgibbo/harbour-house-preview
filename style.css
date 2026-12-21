@@ -62,3 +62,46 @@ footer .footer-partners .stl-registration>a{margin:0 auto}
 .airport-link a:hover span{text-decoration:underline}
 .airport-link a:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
 @media(max-width:700px){.footer-partners{flex-direction:column;align-items:center;gap:24px;margin:28px auto 0}}
+
+/* Coastal content and elevation photographs */
+.section-heading > *, .heritage-copy, .coast-section > *, .rates article, .elevation-grid > * { min-width: 0 }
+.section-heading > p { max-width: 42ch }
+.source-links { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem }
+.local-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px }
+.local-notes article { display: flex; flex-direction: column; align-items: flex-start }
+.local-notes article p { margin: 0 0 12px }
+.local-notes article .text-link, .local-notes article .source-links { margin-top: auto }
+.rates-section .rates { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.rates-section .rates article { display: flex; flex-direction: column; align-items: flex-start }
+.rates-section .rates article > div { margin-top: auto }
+.rates-section .rate-note a { text-decoration: underline; text-underline-offset: 3px }
+.elevation-section { background: var(--paper) }
+.elevation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start }
+.elevation-grid figure { margin: 0 }
+.elevation-image { position: relative; overflow: hidden; background: #e7eded }
+.elevation-image img { width: 100%; height: auto; display: block; object-fit: contain }
+.elevation-image svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible }
+.elevation-image path { fill: none; stroke: #9e3325; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; paint-order: stroke }
+.elevation-grid figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 12px 0; font-size: 14px; line-height: 1.45 }
+.elevation-grid figcaption span { color: #506a74 }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .section { padding: 64px 5% }
+  .heritage-section, .location-layout { gap: 28px }
+  .elevation-grid { gap: 16px }
+}
+@media (max-width: 700px) {
+  .section { padding: 48px 5% }
+  .local-notes, .elevation-grid, .rates-section .rates { grid-template-columns: 1fr; gap: 20px }
+  .section-heading > p { margin-top: 0 }
+  .elevation-grid figcaption { padding: 10px 0 0 }
+}
+
+/* Keep both elevation captions aligned while preserving the original image proportions. */
+.elevation-grid { align-items: stretch }
+.elevation-image { aspect-ratio: 4 / 3; }
+.elevation-image img { width: 100%; height: 100%; object-fit: contain; }
+h1, h2, .section-heading > p { text-wrap: balance; }
+.section p, .coast-section p { overflow-wrap: break-word; }
+@media (max-width: 700px) {
+  .local-notes article + article { border-top: 1px solid var(--line); padding-top: 18px; }
+}
