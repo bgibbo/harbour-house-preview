@@ -125,3 +125,60 @@ h1, h2, .section-heading > p { text-wrap: balance; }
 .gallery img.photo-contain{object-fit:contain}
 .gallery .annotated-photo{height:auto;aspect-ratio:4/3}
 .gallery .annotated-photo img{height:100%;aspect-ratio:auto}
+
+/* Indicative annual pricing guide */
+.season-guide{--plot-height:260px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,38px);box-shadow:0 6px 24px #123b4a0b}
+.season-guide-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:32px}
+.season-kicker{font-size:11px;font-weight:700;letter-spacing:1.8px;color:var(--sea);margin:0 0 7px}
+.season-guide-heading h3{font-family:'Libre Caslon Display',Georgia,serif;font-size:clamp(26px,3vw,38px);font-weight:400;margin:0;line-height:1.1}
+.season-unit{font-size:12px;color:#526b74;white-space:nowrap}
+.season-chart{display:grid;grid-template-columns:calc(50% + 24px) minmax(0,1fr);padding-top:10px}
+.season-panel{display:grid;grid-template-columns:48px minmax(0,1fr);min-width:0}
+.season-panel + .season-panel{grid-template-columns:0 minmax(0,1fr)}
+.season-axis,.season-plot{height:var(--plot-height);position:relative}
+.season-axis span{position:absolute;right:8px;transform:translateY(50%);font-size:10px;line-height:1;color:#586e77;white-space:nowrap;font-variant-numeric:tabular-nums}
+.season-panel + .season-panel .season-axis{visibility:hidden}
+.season-months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));height:100%}
+.season-plot{background:repeating-linear-gradient(to top,#dce5e6 0,#dce5e6 1px,transparent 1px,transparent 25%);border-top:1px solid #dce5e6}
+.season-month{position:relative;min-width:0}
+.season-column{height:100%;position:relative}
+.season-bars{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:calc(var(--max) / 2000 * 100%);width:75%;max-width:48px;display:flex;align-items:end;gap:2px}
+.season-bars i{display:block;height:calc(var(--rate) / var(--max) * 100%);background:var(--tone);border-radius:3px 3px 0 0;min-width:0}
+.season-bars i + i{filter:brightness(.91)}
+.season-value{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:10px;font-weight:600;line-height:1;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+.season-month-name{position:absolute;top:calc(100% + 9px);left:0;right:0;text-align:center;font-size:12px;font-weight:600;line-height:1}
+.season-caption{font-size:13px;color:#526b74;margin:38px 0 20px}
+.season-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:18px}
+.season-legend>div{background:var(--paper);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start}
+.season-legend span,.season-legend small{font-size:12px;color:#526b74}
+.season-legend strong{font-family:'Libre Caslon Display',Georgia,serif;font-size:26px;font-weight:400;line-height:1.2;margin:4px 0}
+.rates-section .rate-note a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){
+ .season-guide{--plot-height:210px}
+ .season-chart{grid-template-columns:1fr;gap:38px}
+ .season-panel,.season-panel + .season-panel{grid-template-columns:44px minmax(0,1fr)}
+ .season-panel + .season-panel .season-axis{visibility:visible}
+ .season-bars{max-width:55px}
+ .season-value{font-size:11px}
+}
+@media(max-width:500px){
+ .season-guide{--plot-height:170px;padding:14px 10px}
+ .season-guide-heading{margin-bottom:25px;align-items:start}
+ .season-kicker{font-size:9px;letter-spacing:1.2px}
+ .season-unit{font-size:10px}
+ .season-panel,.season-panel + .season-panel{grid-template-columns:36px minmax(0,1fr)}
+ .season-axis span{font-size:8px;right:4px}
+ .season-value{font-size:8px}
+ .season-month-name{font-size:10px}
+ .season-bars{gap:1px;width:74%}
+ .season-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .season-legend>div{padding:10px}
+}
+/* Front elevation label and the line concealed by the porch. */
+.front-annotation .annotation-outline,.front-annotation .annotation-leader{stroke:#a12624;stroke-width:1.25}
+.front-annotation .annotation-plate{fill:#fffdf8;stroke:#9b3931;stroke-width:.8;vector-effect:non-scaling-stroke}
+.front-annotation text{fill:#902b25;stroke:none;font-family:Arial,sans-serif;font-weight:600}
+@media(max-width:500px){
+ .season-value{font-size:10px}
+ .season-axis span{font-size:9px}
+}
